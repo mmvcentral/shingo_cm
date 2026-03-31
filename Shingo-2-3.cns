@@ -1,0 +1,94 @@
+;================================================================================
+;                      SHINGO 'S CODINGS FILE - part5
+;================================================================================
+
+[Statedef -2]
+
+[State -2, StopDashSnd]
+type = StopSnd
+trigger1 = Anim != 100
+channel = 6
+ignorehitpause = 1
+
+;KO Flash Effect
+[State -2, Sp Finish]
+type = Explod
+triggerall = numexplod(9910) <= 0
+trigger1 = winKo = 1 && movehit && stateno = [899,4999]
+trigger2 = winKo = 1 && Projhittime(1600) >= 0 && Projhittime(1600) <= 1
+trigger3 = winKo = 1 && anim = 2800
+trigger4 = winKo = 1 && anim = 1810
+anim = 9910
+removetime = -2
+id = 9910
+sprpriority = -9
+pos = 0,0
+postype = left
+bindtime = -1
+ignorehitpause = 1
+supermove = 1
+pausemove = 1
+pausemovetime = 99999
+supermovetime = 99999
+ownpal = 1
+
+;Bloqueo de KO Flash Effect
+[State -2, Sp Finish]
+type = Explod
+triggerall = numexplod(9910) <= 0
+trigger1 = winKo = 1 && movehit && stateno = [200,898]
+anim = 999
+id = 9910
+bindtime = -1
+ignorehitpause = 1
+ownpal = 1
+
+[state -2, PlaySound]
+type = playsnd
+trigger1 = WinKO
+trigger1 = RoundState = 3
+trigger1 = var(12) = 0
+IgnoreHitPause = 1
+persistent = 0
+value = s7,0
+
+
+[state -2, varset]
+type = varset
+trigger1 = RoundState = 3
+IgnoreHitPause = 1
+v = 12
+value = 1
+
+[state -2, varset]
+type = varset
+trigger1 = RoundState = 2
+IgnoreHitPause = 1
+v = 12
+value = 0
+;-----------------------------------------------------------------------------
+;Intro and K.O. no Lifebars
+[State -2]
+type = assertspecial
+trigger1 = roundstate != 2
+trigger2 = Ctrl = 0 && (Anim = [0,2]) && MoveType != H
+flag = NoBarDisplay
+ignorehitpause = 1
+
+[State -2, PlaySnd]
+type = PlaySnd
+triggerall = Alive = 1
+triggerall = Random%2 = 0
+trigger1 = (StateNo = 5000 || StateNo = 5010 || StateNo = 5020) && (GetHitVar(animtype) != [3,5]) || StateNo = 5070
+trigger1 = Time = 1
+value = s5000,0 + (GetHitVar(AnimType) >= 1)
+channel = 1
+
+[State -2, PlaySnd]
+type = PlaySnd
+triggerall = Alive = 1
+triggerall = Random%2 = 0
+trigger1 = (StateNo = 5000 || StateNo = 5010 || StateNo = 5020) && (GetHitVar(animtype) = [3,5]); || StateNo = 5080
+trigger1 = Time = 1
+value = s5000,2
+channel = 1
